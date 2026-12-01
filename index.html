@@ -56,6 +56,7 @@
           <p class="about__slogan">隣にいたくなるデザインを。</p>
           <p>武蔵野大学で学びながら、Webデザインとコーディングに取り組んでいます。目指しているのは、使う人が「また来たい」「そばに置いておきたい」と感じるデザイン。見た目のきれいさだけでなく、ふとした瞬間にほっとできる温度感を大切にしています。</p>
           <p>色、フォント、余白のひとつひとつに意図を持たせること。そして、Unityで作っている「付いてくるキャラクター」のように、人に寄り添う動きや反応を考えること。どちらも、私にとってのデザインです。</p>
+          <p>なりたい職業：UX | インタラクションデザイナー（特にAIプロダクト系）</p>
         </div>
       </div>
     </section>
@@ -93,27 +94,93 @@
 
         <!-- その他の作品 -->
         <div class="cards">
+          <!-- カード全体がクリックできる（data-modal に開きたいモーダルの id を書く） -->
           <article class="card">
-            <div class="media media--placeholder media--4x3">[ GIF：tamaが付いてくる様子 ]</div>
+            <div class="card__thumb">
+              <div class="media media--placeholder media--4x3">[ GIF：tamaが付いてくる様子 ]</div>
+            </div>
             <p class="card__meta">Unity ・ 開発中</p>
             <h3 class="card__title">tama_move</h3>
             <p class="card__text">歩くとキャラクター「tama」が付いてくる、日常を共にするアプリ。距離の変化から表情や反応が生まれる仕組みを開発しています。</p>
+            <button type="button" class="card__more" data-modal="modal-tama">詳しく見る<span class="card__arrow" aria-hidden="true">→</span></button>
           </article>
 
           <article class="card">
-            <div class="media media--placeholder media--4x3">[ サイトのスクリーンショット ]</div>
+            <div class="card__thumb">
+              <div class="media media--placeholder media--4x3">[ サイトのスクリーンショット ]</div>
+            </div>
             <p class="card__meta">HTML / CSS ・ デザイン・コーディング</p>
             <h3 class="card__title">このポートフォリオサイト</h3>
-            <p class="card__text">深いグリーンとくすみピンクの配色、余白の取り方など、デザインの意図を紹介します。[配色・フォント選びの理由]</p>
+            <p class="card__text">深いグリーンとくすみピンクの配色、余白の取り方など、デザインの意図を紹介します。</p>
+            <button type="button" class="card__more" data-modal="modal-site">詳しく見る<span class="card__arrow" aria-hidden="true">→</span></button>
           </article>
 
           <article class="card">
-            <div class="media media--placeholder media--4x3">[ 分類結果の画像 ]</div>
+            <div class="card__thumb">
+              <div class="media media--placeholder media--4x3">[ 分類結果の画像 ]</div>
+            </div>
             <p class="card__meta">Python ・ 授業課題</p>
             <h3 class="card__title">ぬいぐるみの姿勢分類</h3>
-            <p class="card__text">自分で撮影したぬいぐるみの写真を、座り・仰向け・うつ伏せの3クラスに分類。[精度・工夫した点]</p>
+            <p class="card__text">自分で撮影したぬいぐるみの写真を、座り・仰向け・うつ伏せの3クラスに分類しました。</p>
+            <button type="button" class="card__more" data-modal="modal-plush">詳しく見る<span class="card__arrow" aria-hidden="true">→</span></button>
           </article>
         </div>
+
+        <!-- ========== 作品の詳細（モーダル） ========== -->
+        <dialog id="modal-tama" class="modal" aria-labelledby="modal-tama-title">
+          <div class="modal__panel">
+            <button type="button" class="modal__close" aria-label="閉じる"><span aria-hidden="true"></span></button>
+            <!-- 画像・GIFに差し替えるとき：<img src="image/tama.gif" alt="tamaが付いてくる様子" class="media"> -->
+            <div class="media media--placeholder">[ GIF：tamaが付いてくる様子 ]</div>
+            <div class="modal__body">
+              <p class="card__meta">Unity ・ 開発中</p>
+              <h3 id="modal-tama-title" class="modal__title">tama_move</h3>
+              <p>歩くとキャラクター「tama」が付いてきて、日常を一緒に過ごすアプリです。キャラクターとの距離の変化から、表情や反応が生まれる仕組みを開発しています。</p>
+              <dl class="detail">
+                <dt>目的</dt><dd>自分の動作とキャラクターの反応を結びつけ、「一緒にいる」感覚をつくるため</dd>
+                <dt>担当</dt><dd>[担当範囲]</dd>
+                <dt>技術</dt><dd>Unity / C#</dd>
+                <dt>工夫</dt><dd>距離の変化をもとに、表情や反応を切り替える設計にした点</dd>
+                <dt>今後</dt><dd>[今後追加したい機能]</dd>
+              </dl>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog id="modal-site" class="modal" aria-labelledby="modal-site-title">
+          <div class="modal__panel">
+            <button type="button" class="modal__close" aria-label="閉じる"><span aria-hidden="true"></span></button>
+            <div class="media media--placeholder">[ サイトのスクリーンショット ]</div>
+            <div class="modal__body">
+              <p class="card__meta">HTML / CSS / JavaScript ・ デザイン・コーディング</p>
+              <h3 id="modal-site-title" class="modal__title">このポートフォリオサイト</h3>
+              <p>「隣にいたくなるデザインを。」というスローガンを、サイト全体で表現することを目指しました。</p>
+              <dl class="detail">
+                <dt>目的</dt><dd>自分のデザインの考え方と作品を、まとめて伝えるため</dd>
+                <dt>配色</dt><dd>深いグリーンとくすみピンク。[この2色を選んだ理由]</dd>
+                <dt>フォント</dt><dd>Space Grotesk / Zen Kaku Gothic New。[選んだ理由]</dd>
+                <dt>工夫</dt><dd>色を役割ごとに絞ったこと、作品の詳細をポップアップで見せる動き。[その他]</dd>
+              </dl>
+            </div>
+          </div>
+        </dialog>
+
+        <dialog id="modal-plush" class="modal" aria-labelledby="modal-plush-title">
+          <div class="modal__panel">
+            <button type="button" class="modal__close" aria-label="閉じる"><span aria-hidden="true"></span></button>
+            <div class="media media--placeholder">[ 分類結果の画像 ]</div>
+            <div class="modal__body">
+              <p class="card__meta">Python ・ 授業課題（AI_TD2）</p>
+              <h3 id="modal-plush-title" class="modal__title">ぬいぐるみの姿勢分類</h3>
+              <p>自分で撮影したぬいぐるみの写真を、ゼロショット分類で「座り（sitting）」「仰向け（on_back）」「うつ伏せ（face_down）」の3クラスに分類しました。</p>
+              <dl class="detail">
+                <dt>技術</dt><dd>Python / [使ったモデル 例：CLIP]</dd>
+                <dt>工夫</dt><dd>評価用の写真は3クラスとも同じ背景で撮影し、背景ではなく姿勢で見分けられているかを確かめられるようにした点</dd>
+                <dt>結果</dt><dd>[精度・わかったこと]</dd>
+              </dl>
+            </div>
+          </div>
+        </dialog>
       </div>
     </section>
 
@@ -187,5 +254,6 @@
     <p class="contact__copy">© 2026 KUGA KAIRI</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
