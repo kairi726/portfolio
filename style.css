@@ -1,631 +1,541 @@
-/* ==========================================
-   1. 全体の設定（リセットと共通変数）
-   ========================================== */
+/* =========================================
+   Color & Font
+   色を変えたいときは、ここだけ書き換えればOK
+   ========================================= */
 :root {
-    --bg-dark-green: #0B2F23; /* 深い緑 */
-    --accent-pink: #F5C2C1;   /* くすみピンク */
-    --text-white: #f8f9fa;     /* 柔らかい白 */
-    --text-dark: #1a1a1a;      /* 深いグレー */
+  --green: #1B2E26;       /* メイン：深いグリーン */
+  --green-hover: #3C5A4C;
+  --pink: #EBC4C3;        /* アクセント：くすみピンク */
+  --base: #FAF7F5;        /* ベース：オフホワイト */
+  --base-sub: #F2EDE9;    /* 交互に使う少し濃いベース */
+  --placeholder: #EDE6E1;
+  --text: #2B2B2B;
+  --text-sub: #4A5A52;
+  --text-light: #C9D3CE;
+  --line: #E2DAD5;
+
+  --font-ja: 'Zen Kaku Gothic New', sans-serif;
+  --font-en: 'Space Grotesk', sans-serif;
 }
 
-/* スクロールをなめらかにする魔法の1行 */
+/* =========================================
+   Base
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
-    scroll-behavior: smooth;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
-    background-color: var(--bg-dark-green);
-    color: var(--text-white);
-    line-height: 1.8;
+  margin: 0;
+  background: var(--base);
+  color: var(--text);
+  font-family: var(--font-ja);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
 }
 
-
-/* ==========================================
-   2. 共通セクションスタイル（INTRODUCTION〜PRODUCTION共通）
-   ========================================== */
-.content-section {
-    padding: 100px 20px;
-    max-width: 800px;
-    margin: 0 auto;
-    min-height: 60vh; /* スクロール確認用の仮の高さ */
+h1, h2, h3, p, dl, dd, ol {
+  margin: 0;
 }
 
-.content-section h2 {
-    font-size: 2.5rem;
-    color: var(--accent-pink);
-    margin-bottom: 30px;
-    border-bottom: 1px solid rgba(245, 194, 193, 0.3); /* 薄いピンクの線 */
-    padding-bottom: 15px;
-    letter-spacing: 0.05em;
+img, video {
+  display: block;
+  max-width: 100%;
 }
 
-.content-section p {
-    font-size: 1.1rem;
-    opacity: 0.9;
+a {
+  color: var(--green);
+  transition: color 0.2s, background-color 0.2s, opacity 0.2s;
 }
 
-
-/* ==========================================
-   3. メインビジュアル（一番上の画面）
-   ========================================== */
-header {
-    position: relative;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
+a:hover {
+  color: var(--green-hover);
 }
 
-.poppo {
-    position: absolute;
-    width: 400px;
-    max-width: 40vw;
-    bottom: 20px;
-    right: 20px;
-    object-fit: contain;
-    border-radius: 18px;
-    
-    animation: poppo-sway 4s ease-in-out infinite;
+/* =========================================
+   Layout
+   ========================================= */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
 }
 
-@keyframes poppo-sway {
-    0%, 100% {
-        transform: translate(0, 0) rotate(0deg);
-    }
-    25% {
-        transform: translate(-4px, -6px) rotate(-3deg);
-    }
-    50% {
-        transform: translate(0, -10px) rotate(0deg);
-    }
-    75% {
-        transform: translate(4px, -6px) rotate(3deg);
-    }
+.section {
+  padding: 112px 6%;
 }
 
-header h1 {
-    font-size: 5rem;
-    font-weight: 900;
-    color: var(--accent-pink);
-    letter-spacing: 0.05em;
-    margin-bottom: 10px;
+.section--accent {
+  background: var(--pink);
 }
 
-header .subtitle {
-    font-size: 1.2rem;
-    letter-spacing: 0.2em;
-    color: var(--text-white);
-    opacity: 0.8;
+.section--sub {
+  background: var(--base-sub);
 }
 
-
-/* ==========================================
-   4. 目次セクション（ピンク背景）
-   ========================================== */
-#table-of-contents {
-    background-color: var(--accent-pink);
-    color: var(--text-dark);
-    padding: 80px 20px;
-    text-align: center;
+.section__num {
+  font-family: var(--font-en);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--green);
 }
 
-#table-of-contents h2 {
-    font-size: 2rem;
-    margin-bottom: 40px;
-    letter-spacing: 0.1em;
+.section__title {
+  margin: 4px 0 48px;
+  font-family: var(--font-en);
+  font-size: 44px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: var(--green);
 }
 
-#table-of-contents ul {
-    list-style: none;
+/* =========================================
+   Hero
+   ========================================= */
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 28px 6%;
+  background: var(--green);
+  color: var(--base);
 }
 
-#table-of-contents li {
-    font-size: 1.3rem;
-    font-weight: bold;
-    margin: 20px 0;
-    letter-spacing: 0.1em;
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
 }
 
-#table-of-contents a {
-    color: var(--text-dark);
-    text-decoration: none;
-    transition: all 0.3s ease;
-    display: inline-block;
+.nav__logo {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pink);
+  text-decoration: none;
 }
 
-#table-of-contents a:hover {
-    opacity: 0.6;
-    transform: scale(1.05);
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-en);
+  font-size: 14px;
+  letter-spacing: 0.12em;
 }
 
-
-/* ==========================================
-   5. INTRODUCTION（自己紹介セクションの詳細）
-   ========================================== */
-
-/* 写真とテキストを横並びにする */
-.intro-container {
-    display: flex;
-    gap: 50px;          /* 横の余白を少し広げてゆとりを持たせる */
-    align-items: center;
-    margin-top: 40px;
+.nav__list a {
+  color: var(--base);
+  text-decoration: none;
 }
 
-/* 写真の「入れ物」のサイズを固定して丸く切り取る */
-.intro-image-circle {
-    width: 260px;       /* バランスを見て少しだけサイズアップ */
-    height: 260px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 3px solid var(--accent-pink); /* ピンクの枠線 */
-    flex: 0 0 auto;     /* 横並びの中で画像が潰れるのを防ぐ */
+.nav__list a:hover {
+  color: var(--pink);
 }
 
-/* 画像そのものを入れ物にフィットさせる */
-.intro-image-circle img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.hero__inner {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 80px 0;
+  text-align: center;
 }
 
-/* 名前をHTMLに合わせる */
-.intro-text {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.hero__title {
+  font-family: var(--font-en);
+  font-size: clamp(48px, 9vw, 112px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--pink);
+  animation: fadeUp 1.2s ease-out both;
 }
 
-.profile-header {
-    margin-bottom: 10px;
+.hero__slogan {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  animation: fadeUp 1.2s 0.3s ease-out both;
 }
 
-/* 英語名（細く、字間を広くしておしゃれに） */
-.profile-header .en-name {
-    font-size: 1rem;
-    font-weight: 300;
-    letter-spacing: 0.15em;
-    color: var(--accent-pink);
-    display: block;
-    text-transform: uppercase; /* 自動で大文字にする魔法 */
+.hero__role {
+  font-family: var(--font-en);
+  font-size: 14px;
+  letter-spacing: 0.24em;
+  color: var(--text-light);
+  animation: fadeUp 1.2s 0.5s ease-out both;
 }
 
-/* 日本語名（ドカンと大きく、力強く） */
-.profile-header .ja-name {
-    font-size: 2.8rem;  /* サイズアップしてメリハリを強化 */
-    font-weight: bold;
-    color: var(--text-white);
-    margin: 5px 0;
-    letter-spacing: 0.05em;
+.hero__scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--text-light);
 }
 
-/* 大学名・肩書き */
-.profile-header .univercity {
-    font-size: 1.1rem;
-    opacity: 0.7;
-    letter-spacing: 0.05em;
+.hero__scroll-line {
+  width: 1px;
+  height: 48px;
+  background: var(--pink);
+  transform-origin: top;
+  animation: scrollLine 2s ease-in-out infinite;
 }
 
-/* 自己紹介本文の調整 */
-.profile-body p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: var(--text-white);
-    opacity: 0.9;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* 趣味タイトル */
-.hobby-title {
-    font-size: 2rem;
-    font-weight: 800;
-    margin-bottom: 15px;
-    color: var(--accent-pink);
-    letter-spacing: 0.05em;
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); }
+  50%  { transform: scaleY(1); }
+  100% { transform: scaleY(1); opacity: 0; }
 }
 
-/* SNSリンクの並び（点・を消して綺麗に横並び！） */
-.profile-sns {
-    list-style: none;   /* 箇条書きのドットを消す */
-    display: flex;      /* 横並びにする */
-    gap: 25px;          /* リンク同士の間隔 */
-    margin-top: 15px;
-    padding-left: 0;    /* 左側の余計な余白をリセット */
+/* =========================================
+   About
+   ========================================= */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  color: var(--green);
 }
 
-.profile-sns a {
-    color: var(--accent-pink);
-    text-decoration: none;
-    font-size: 1rem;
-    font-weight: 500;
-    border-bottom: 1px solid transparent;
-    transition: all 0.3s;
+.about__profile {
+  flex: 1 1 260px;
 }
 
-.profile-sns a:hover {
-    border-bottom: 1px solid var(--accent-pink); /* ホバー時に下線を引く */
-    opacity: 0.7;
+.about__profile .section__title {
+  margin-bottom: 0;
 }
 
-/* ==========================================
-   5.5 SLOGAN（デスクトップ向け）
-   ========================================== */
-
-/* デスクトップではさらに大きく太くして目立たせる */
-.slogan-container {
-    text-align: center;
-    margin-top: 70px;
-    padding: 0 20px;
+.about__name {
+  margin-top: 24px;
+  font-size: 22px;
+  font-weight: 700;
 }
 
-.slogan-catch {
-    font-size: 4.0rem;      /* デスクトップで大きめに表示 */
-    font-weight: 900;      /* さらに太く */
-    color: var(--accent-pink);
-    line-height: 1.2;
-    margin-bottom: 30px;
-    letter-spacing: 0.03em;
+.about__school {
+  margin-top: 4px;
+  font-size: 15px;
 }
 
-
-/* ==========================================
-   6. レスポンシブ対応（スマホで見たら縦並びにする）
-   ========================================== */
-@media (max-width: 768px) {
-    .intro-container {
-        flex-direction: column; /* 縦並びにする */
-        text-align: center;
-        gap: 30px;
-    }
-    .intro-image-circle {
-        width: 220px;
-        height: 220px;
-    }
-    .profile-sns {
-        justify-content: center; /* スマホ時はSNSリンクも中央寄せに */
-    }
-
-    /* ==========================================
-   5.5 SLOGAN（スローガンセクションの調整）
-   ========================================== */
-
-    /* スローガン全体を中央寄せにして見やすくする */
-    .slogan-container {
-        text-align: center;
-        margin-top: 50px;
-        padding: 0 20px;
-    }
-
-    /* 💡 ここでキャッチコピーを【大きく】【太く】します！ */
-    .slogan-catch {
-        font-size: 3.0rem;       /* 💡 文字の大きさをガツンとアップ */
-        font-weight: bold;       /* 💡 文字を太く */
-        color: var(--accent-pink); /* 💡 くすみピンクにして目立たせる */
-        line-height: 1.5;
-        margin-bottom: 30px;     /* 下の解説文章とのスキマ */
-        letter-spacing: 0.05em;   /* 文字の間隔を少し広げておしゃれに */
-    }
-
-    /* スローガンの補足文章（下の文字） */
-    .slogan-text {
-        font-size: 1.1rem;
-        line-height: 2;          /* 行間をゆったりさせて読みやすく */
-        color: var(--text-white);
-        opacity: 0.85;           /* 少しだけ透明度を入れてキャッチコピーを引き立てる */
-    }
-
-    .poppo {
-        width: 160px;
-        bottom: 20px;
-        right: 20px;
-    }
+.about__text {
+  flex: 2 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-/* ==========================================
-   5.6 HOBBIES（趣味セクションの調整）
-   ========================================== */
-
-.hobby-block {
-    margin-bottom: 60px; /* ブロックごとの隙間 */
+.about__slogan {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
-.hobby-block h3 {
-    font-size: 1.6rem;
-    color: var(--accent-pink);
-    margin-bottom: 10px;
+/* =========================================
+   Works
+   ========================================= */
+.media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  object-fit: cover;
 }
 
-.hobby-description {
-    font-size: 1.1rem;
-    margin-bottom: 25px;
-    opacity: 0.9;
+.media--4x3 {
+  aspect-ratio: 4 / 3;
 }
 
-/* 🖼 写真を並べる魔法（横スクロール対応） */
-.hobby-gallery {
-    display: flex;
-    overflow-x: auto;
-    overflow-y: hidden;
-    gap: 15px;
-    padding-bottom: 10px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+.media--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--placeholder);
+  color: var(--text-sub);
+  font-size: 14px;
+  text-align: center;
 }
 
-/* ぬいぐるみ用も横スクロールで扱う */
-.gallery-half {
-    display: flex;
-    overflow-x: auto;
-    overflow-y: hidden;
-    gap: 15px;
-    padding-bottom: 10px;
+.feature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* 写真の入れ物（サイズを揃えて角を丸くする） */
-.gallery-item {
-    width: clamp(200px, 18vw, 250px);
-    flex: 0 0 auto;
-    aspect-ratio: 4 / 3; /* 💡 写真をすべて4:3の比率に統一してスッキリ見せる */
-    overflow: hidden;
-    border-radius: 8px;  /* 角を少し丸くして柔らかい印象に */
-    border: 1px solid rgba(245, 194, 193, 0.2);
-    scroll-snap-align: start;
+.feature > .media {
+  flex: 1 1 420px;
+  width: auto;
 }
 
-/* 画像を枠いっぱいに綺麗に収める */
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;   /* 💡 画像が歪まないように自動トリミング */
-    transition: transform 0.3s ease;
+.feature__body {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
 }
 
-/* 🐭 写真にマウスを乗せると、ふんわり拡大する遊び心 */
-.gallery-item img:hover {
-    transform: scale(1.05);
+.badge {
+  align-self: flex-start;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 700;
 }
 
-    /* スマホで見たら1列にする */
-    @media (max-width: 600px) {
-        .hobby-gallery {
-            grid-template-columns: 1fr;
-        }
+.feature__title {
+  font-size: 26px;
+  line-height: 1.5;
+  color: var(--green);
 }
 
+.detail {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 6px 12px;
+  font-size: 14px;
+}
 
-/* ==========================================
-   5.7 BACKGROUND（学歴・経歴の調整）
-   ========================================== */
+.detail dt {
+  font-weight: 700;
+  color: var(--green);
+}
 
-/* タイムライン全体の枠組み */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.card {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card__meta {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.card__title {
+  font-size: 20px;
+  color: var(--green);
+}
+
+.card__text {
+  font-size: 14px;
+}
+
+/* =========================================
+   Skills
+   ========================================= */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.skill {
+  flex: 1 1 240px;
+  padding: 28px;
+  border-top: 4px solid var(--pink);
+  border-radius: 12px;
+  background: var(--base);
+}
+
+.skill h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: var(--green);
+}
+
+.skill p {
+  font-size: 14px;
+}
+
+/* =========================================
+   Background
+   ========================================= */
 .timeline {
-    position: relative;
-    max-width: 600px;
-    margin: 40px auto 0;
-    padding-left: 30px; /* 左側に線が通るスペースを作る */
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 0 0 0 28px;
+  border-left: 2px solid var(--pink);
+  list-style: none;
+  font-size: 15px;
 }
 
-/* 縦に通る一本の線 */
-.timeline::before {
-    content: '';
-    position: absolute;
-    left: 5px;
-    top: 5px;
-    width: 2px;
-    height: 100%;
-    background-color: var(--accent-pink);
-    opacity: 0.3; /* 線を少し薄くして上品に */
+.timeline__year {
+  font-family: var(--font-en);
+  font-weight: 700;
+  color: var(--green);
 }
 
-/* 各イベントの塊 */
-.timeline-item {
-    position: relative;
-    margin-bottom: 40px;
+/* =========================================
+   Hobbies
+   ========================================= */
+#hobbies {
+  padding-top: 96px;
+  padding-bottom: 96px;
 }
 
-/* ----------------------------------
-   クリックで開ける画像用のスタイル
-   ---------------------------------- */
-.media-wrapper a {
-    display: inline-block;
-}
-.media-wrapper a img {
-    cursor: zoom-in;
-    transition: transform 0.2s ease;
-}
-.media-wrapper a img:hover {
-    transform: scale(1.02);
+#hobbies .section__title {
+  margin-bottom: 12px;
 }
 
-/* 線の上に乗るピンクの「●」 */
-.timeline-item::after {
-    content: '';
-    position: absolute;
-    left: -29px; /* 縦線の真上に配置 */
-    top: 6px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background-color: var(--accent-pink);
-    box-shadow: 0 0 0 4px var(--bg-dark-green); /* 背景色と同じ枠線をつけて線をくり抜く効果 */
+.hobbies__lead {
+  margin-bottom: 32px;
+  font-size: 15px;
 }
 
-/* 日付 */
-.timeline-date {
-    font-size: 0.9rem;
-    font-weight: bold;
-    color: var(--accent-pink);
-    margin-bottom: 5px;
-    letter-spacing: 0.05em;
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
-/* 学歴のタイトルと説明文 */
-.timeline-content h3 {
-    font-size: 1.3rem;
-    color: var(--text-white);
-    margin-bottom: 5px;
+.gallery__item {
+  flex: 1 1 150px;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  object-fit: cover;
 }
 
-.timeline-content p {
-    font-size: 1rem;
-    line-height: 1.6;
-    opacity: 0.8;
+.gallery__item--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E6DED8;
+  color: var(--text-sub);
+  font-size: 13px;
 }
 
-
-/* ==========================================
-   5.8 AWARDS（受賞歴セクションの調整）
-   ========================================== */
-
-.award-block {
-    margin-top: 40px;
+/* =========================================
+   Contact
+   ========================================= */
+.contact {
+  padding: 96px 6% 40px;
+  background: var(--green);
+  color: var(--base);
+  text-align: center;
 }
 
-/* 受賞タイトル部分 */
-.award-header {
-    margin-bottom: 15px;
+.contact__title {
+  font-family: var(--font-en);
+  font-size: 44px;
+  letter-spacing: 0.06em;
+  color: var(--pink);
 }
 
-.award-date {
-    font-size: 0.9rem;
-    font-weight: bold;
-    color: var(--accent-pink);
-    display: block;
-    letter-spacing: 0.05em;
+.contact > p:not(.contact__copy) {
+  margin: 12px 0 32px;
+  font-size: 15px;
 }
 
-.award-header h3 {
-    font-size: 1.6rem;
-    color: var(--text-white);
-    margin-top: 5px;
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
 }
 
-.award-description {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    opacity: 0.9;
-    margin-bottom: 35px;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 28px;
+  border-radius: 999px;
+  text-decoration: none;
 }
 
-/* 🖼 メディアイメージの横並び設定 */
-.award-media-container {
-    display: flex;
-    gap: 30px; /* ポスターと動画のスキマ */
+.btn--fill {
+  background: var(--pink);
+  color: var(--green);
+  font-weight: 700;
 }
 
-.award-media-item {
-    flex: 1; /* 1:1の同じ幅で並べる */
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.btn--fill:hover {
+  background: var(--base);
+  color: var(--green);
 }
 
-.award-media-item h4 {
-    font-size: 1rem;
-    color: var(--accent-pink);
-    font-weight: normal;
-    letter-spacing: 0.05em;
+.btn--line {
+  border: 1px solid var(--pink);
+  color: var(--base);
 }
 
-/* メディアの入れ物（サイズを整えて角を丸く） */
-.media-wrapper {
-    width: 100%;
-    aspect-ratio: 4 / 3; /* 💡 4:3の綺麗な比率で四角を統一 */
-    background-color: rgba(255, 255, 255, 0.05); /* 読み込み前の仮背景 */
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid rgba(245, 194, 193, 0.2);
+.btn--line:hover {
+  background: var(--pink);
+  color: var(--green);
 }
 
-/* 画像と動画を入れ物にフィットさせる */
-.media-wrapper img,
-.media-wrapper video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* 👈 枠に綺麗に収める */
+.contact__copy {
+  margin-top: 72px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--text-light);
 }
 
-/* スマホで見たら縦並びにする */
-@media (max-width: 768px) {
-    .award-media-container {
-        flex-direction: column;
-        gap: 40px;
-    }
+/* =========================================
+   Responsive (スマホ)
+   ========================================= */
+@media (max-width: 600px) {
+  .section {
+    padding: 80px 6%;
+  }
+
+  .section__title,
+  .contact__title {
+    font-size: 34px;
+  }
+
+  .nav__list {
+    gap: 16px;
+    font-size: 12px;
+  }
+
+  .hero__slogan {
+    font-size: 17px;
+  }
+
+  .feature__title {
+    font-size: 22px;
+  }
+
+  .detail {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
 }
 
-/* ==========================================
-   5.9 COMING SOON（スキル・作品準備中）
-   ========================================== */
-
-
-.skills-block {
-    margin-top: 40px;
-}
-
-.coming-soon-box {
-    
-
-    padding: 60px 20px;                           /* 上下に広めの余白 */
-    text-align: center;                           /* 文字を真ん中寄せ */
-    margin: 25px 0;
-}
-
-.coming-soon-text {
-    font-size: 1.6rem;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    color: var(--accent-pink); /* 文字もしっかりくすみピンクに！ */
-}
-
-.coming-soon-sub {
-    font-size: 1rem;
-    color: var(--text-white);
-    opacity: 0.6;              /* ふんわり白い文字 */
-    margin-top: 12px;
-}
-
-
-/* ==========================================
-   メインビジュアルの画像ゆらゆらアニメーション（回転版）
-   ========================================== */
-
-/* 1. 画像のサイズ調整と丸み */
-.floating-image {
-    width: 250px;      /* 画像の横幅（お好みで調整してね） */
-    height: 250px;
-    border-radius: 50%; /* まん丸にする */
-    object-fit: cover;  /* 枠内に綺麗に収める */
-    border: 2px solid var(--accent-pink); /* ピンクの可愛い枠線 */
-    margin-bottom: 20px;
-    
-    /* 💡 中心を軸にして回転させる設定 */
-    transform-origin: center center;
-    
-    /* 💡 「yurayura-rotate」アニメーションを4秒かけて永遠に繰り返す（往復） */
-    animation: yurayura-rotate 4s ease-in-out infinite;
-}
-
-/* 2. 中心を軸に、左右にゆっくり揺らす指示 */
-@keyframes yurayura-rotate {
-    0% {
-        transform: rotate(0deg); /* 真ん中 */
-    }
-    25% {
-        transform: rotate(6deg);  /* 少し右に傾く */
-    }
-    75% {
-        transform: rotate(-6deg); /* 反対に、少し左に傾く */
-    }
-    100% {
-        transform: rotate(0deg); /* 真ん中に戻る */
-    }
+/* 動きを減らす設定の人にはアニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
 }

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuga Kairi | Portfolio</title>
+  <meta name="description" content="久我海莉のポートフォリオ。隣にいたくなるデザインを。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="hero">
+    <nav class="nav">
+      <a href="#" class="nav__logo">K.K</a>
+      <ul class="nav__list">
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#works">WORKS</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#background">BACKGROUND</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero__inner">
+      <h1 class="hero__title">PORTFOLIO</h1>
+      <p class="hero__slogan">隣にいたくなるデザインを。</p>
+      <p class="hero__role">WEB DESIGNER &amp; DEVELOPER</p>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span>SCROLL</span>
+      <span class="hero__scroll-line"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 01 ABOUT ========== -->
+    <section id="about" class="section section--accent">
+      <div class="container about">
+        <div class="about__profile">
+          <p class="section__num">01</p>
+          <h2 class="section__title">ABOUT ME</h2>
+          <p class="about__name">久我 海莉</p>
+          <p class="about__school">
+            武蔵野大学<br>
+            データサイエンス学部 データサイエンス学科 2年<br>
+            [卒業予定年] 卒業予定
+          </p>
+        </div>
+        <div class="about__text">
+          <p class="about__slogan">隣にいたくなるデザインを。</p>
+          <p>武蔵野大学で学びながら、Webデザインとコーディングに取り組んでいます。目指しているのは、使う人が「また来たい」「そばに置いておきたい」と感じるデザイン。見た目のきれいさだけでなく、ふとした瞬間にほっとできる温度感を大切にしています。</p>
+          <p>色、フォント、余白のひとつひとつに意図を持たせること。そして、Unityで作っている「付いてくるキャラクター」のように、人に寄り添う動きや反応を考えること。どちらも、私にとってのデザインです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 02 WORKS ========== -->
+    <section id="works" class="section">
+      <div class="container">
+        <p class="section__num">02</p>
+        <h2 class="section__title">WORKS</h2>
+
+        <!-- メイン作品 -->
+        <article class="feature">
+          <!-- 画像に差し替えるとき：
+               <img src="images/creature.jpg" alt="デジタルクリーチャーのポスター" class="media">
+               動画にするとき（mp4推奨）：
+               <video src="images/creature.mp4" class="media" controls muted playsinline></video> -->
+          <div class="media media--placeholder">[ 紹介動画 または ポスター画像 ]</div>
+
+          <div class="feature__body">
+            <span class="badge">未来想像プロジェクト 企業賞 2026</span>
+            <h3 class="feature__title">デジタルクリーチャーの感情表出システム</h3>
+            <p>寄り道や蛇行など、生き物らしい移動アルゴリズムをUnityで実装。磁石と多軸可動の目の動きと連動させ、感情が伝わるクリーチャーを表現しました。</p>
+            <dl class="detail">
+              <dt>目的</dt><dd>[なぜ作ったか]</dd>
+              <dt>担当</dt><dd>全て</dd>
+              <dt>技術</dt><dd>Unity / C#</dd>
+              <dt>工夫</dt><dd>[工夫・苦労した点]</dd>
+            </dl>
+          </div>
+        </article>
+
+        <!-- その他の作品 -->
+        <div class="cards">
+          <article class="card">
+            <div class="media media--placeholder media--4x3">[ GIF：tamaが付いてくる様子 ]</div>
+            <p class="card__meta">Unity ・ 開発中</p>
+            <h3 class="card__title">tama_move</h3>
+            <p class="card__text">歩くとキャラクター「tama」が付いてくる、日常を共にするアプリ。距離の変化から表情や反応が生まれる仕組みを開発しています。</p>
+          </article>
+
+          <article class="card">
+            <div class="media media--placeholder media--4x3">[ サイトのスクリーンショット ]</div>
+            <p class="card__meta">HTML / CSS ・ デザイン・コーディング</p>
+            <h3 class="card__title">このポートフォリオサイト</h3>
+            <p class="card__text">深いグリーンとくすみピンクの配色、余白の取り方など、デザインの意図を紹介します。[配色・フォント選びの理由]</p>
+          </article>
+
+          <article class="card">
+            <div class="media media--placeholder media--4x3">[ 分類結果の画像 ]</div>
+            <p class="card__meta">Python ・ 授業課題</p>
+            <h3 class="card__title">ぬいぐるみの姿勢分類</h3>
+            <p class="card__text">自分で撮影したぬいぐるみの写真を、座り・仰向け・うつ伏せの3クラスに分類。[精度・工夫した点]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 03 SKILLS ========== -->
+    <section id="skills" class="section section--sub">
+      <div class="container">
+        <p class="section__num">03</p>
+        <h2 class="section__title">SKILLS</h2>
+        <div class="skills">
+          <div class="skill">
+            <h3>Design</h3>
+            <p>[デザインツール 例：Figma]<br>→ このサイトのデザイン</p>
+          </div>
+          <div class="skill">
+            <h3>Web</h3>
+            <p>HTML / CSS / [JavaScript]<br>→ このサイトのコーディング</p>
+          </div>
+          <div class="skill">
+            <h3>Unity / Python</h3>
+            <p>Unity → 企業賞作品、tama_move<br>Python → 姿勢分類</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 BACKGROUND ========== -->
+    <section id="background" class="section">
+      <div class="container">
+        <p class="section__num">04</p>
+        <h2 class="section__title">BACKGROUND</h2>
+        <ol class="timeline">
+          <li>
+            <p class="timeline__year">2026</p>
+            <p>未来想像プロジェクト 企業賞 受賞</p>
+          </li>
+          <li>
+            <p class="timeline__year">[入学年]</p>
+            <p>武蔵野大学 データサイエンス学部 データサイエンス学科 入学</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== 05 HOBBIES ========== -->
+    <section id="hobbies" class="section section--sub">
+      <div class="container">
+        <p class="section__num">05</p>
+        <h2 class="section__title">HOBBIES</h2>
+        <p class="hobbies__lead">編み物とぬいぐるみ撮影。手で作るもの、写真で切り取るもの、どちらも「温度感」を大切にしています。</p>
+        <div class="gallery">
+          <!-- 画像に差し替えるとき：<img src="images/flower-bag.jpg" alt="FLOWER BAG" class="gallery__item"> -->
+          <div class="gallery__item gallery__item--placeholder">FLOWER BAG</div>
+          <div class="gallery__item gallery__item--placeholder">コースター</div>
+          <div class="gallery__item gallery__item--placeholder">ブックカバー</div>
+          <div class="gallery__item gallery__item--placeholder">ぬいぐるみ写真</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== CONTACT ========== -->
+  <footer id="contact" class="contact">
+    <h2 class="contact__title">CONTACT</h2>
+    <p>お気軽にご連絡ください。</p>
+    <div class="contact__links">
+      <!-- [メールアドレス] を自分のアドレスに置き換える（href と表示の2か所） -->
+      <a href="mailto:[メールアドレス]" class="btn btn--fill">[メールアドレス]</a>
+      <a href="https://github.com/kairi726" class="btn btn--line" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="contact__copy">© 2026 KUGA KAIRI</p>
+  </footer>
+
+</body>
+</html>
