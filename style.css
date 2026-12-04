@@ -309,6 +309,16 @@ a:hover {
   font-weight: 700;
 }
 
+/* 「詳しく見る」のクリック範囲を右側のテキスト部分に広げる */
+.feature__body {
+  position: relative;
+  cursor: pointer;
+}
+
+.feature__body:hover .card__arrow {
+  transform: translateX(6px);
+}
+
 .feature__title {
   font-size: 26px;
   line-height: 1.5;
@@ -511,6 +521,7 @@ html.is-locked {
 .modal.is-open .modal__body > :nth-child(2) { transition-delay: 0.2s; }
 .modal.is-open .modal__body > :nth-child(3) { transition-delay: 0.25s; }
 .modal.is-open .modal__body > :nth-child(4) { transition-delay: 0.3s; }
+.modal.is-open .modal__body > :nth-child(5) { transition-delay: 0.35s; }
 
 .modal__title {
   font-size: 28px;
