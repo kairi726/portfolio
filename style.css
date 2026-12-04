@@ -16,6 +16,9 @@
 
   --font-ja: 'Zen Kaku Gothic New', sans-serif;
   --font-en: 'Space Grotesk', sans-serif;
+
+  /* 動きのカーブ：最初は速く、最後はふわっと止まる */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* =========================================
@@ -306,6 +309,16 @@ a:hover {
   font-weight: 700;
 }
 
+/* 「詳しく見る」のクリック範囲を右側のテキスト部分に広げる */
+.feature__body {
+  position: relative;
+  cursor: pointer;
+}
+
+.feature__body:hover .card__arrow {
+  transform: translateX(6px);
+}
+
 .feature__title {
   font-size: 26px;
   line-height: 1.5;
@@ -331,10 +344,75 @@ a:hover {
 }
 
 .card {
+  position: relative; /* 「詳しく見る」のクリック範囲をカード全体に広げるため */
   flex: 1 1 280px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  cursor: pointer;
+}
+
+/* 画像のはみ出しを隠す枠（ホバー時に中の画像だけ少し拡大する） */
+.card__thumb {
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+
+.card__thumb .media {
+  border-radius: 0;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.card:hover .card__thumb {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px -18px rgba(27, 46, 38, 0.35);
+}
+
+.card:hover .card__thumb .media {
+  transform: scale(1.04);
+}
+
+.card__more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--green);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ボタンの見えないクリック範囲をカード全体に広げる */
+.card__more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card__more:focus-visible {
+  outline: none;
+}
+
+.card__more:focus-visible::after {
+  outline: 2px solid var(--green);
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+
+.card__arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.card:hover .card__arrow {
+  transform: translateX(6px);
 }
 
 .card__meta {
@@ -349,6 +427,151 @@ a:hover {
 
 .card__text {
   font-size: 14px;
+}
+
+/* =========================================
+   Modal（作品の詳細）
+   ========================================= */
+html.is-locked {
+  overflow: hidden;
+}
+
+.modal {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 24px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  overflow-y: auto;
+}
+
+.modal[open] {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* 後ろの暗い幕：ふわっと暗くなって、少しぼかす */
+.modal::backdrop {
+  background: rgba(27, 46, 38, 0);
+  backdrop-filter: blur(0px);
+  transition: background 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.modal.is-open::backdrop {
+  background: rgba(27, 46, 38, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* 白いパネル：下から少し浮き上がりながら出てくる */
+.modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--base);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition: opacity 0.35s ease, transform 0.6s var(--ease-out);
+}
+
+.modal.is-open .modal__panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 閉じるときは少し速く、下へ沈む */
+.modal.is-closing .modal__panel {
+  transition: opacity 0.3s ease, transform 0.35s ease-in;
+  transform: translateY(24px) scale(0.98);
+}
+
+.modal__panel > .media {
+  border-radius: 0;
+}
+
+/* 中身は少し遅れて順番に出てくる */
+.modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 40px 48px 48px;
+  font-size: 15px;
+}
+
+.modal__body > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-out);
+}
+
+.modal.is-open .modal__body > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modal.is-open .modal__body > :nth-child(1) { transition-delay: 0.15s; }
+.modal.is-open .modal__body > :nth-child(2) { transition-delay: 0.2s; }
+.modal.is-open .modal__body > :nth-child(3) { transition-delay: 0.25s; }
+.modal.is-open .modal__body > :nth-child(4) { transition-delay: 0.3s; }
+.modal.is-open .modal__body > :nth-child(5) { transition-delay: 0.35s; }
+
+.modal__title {
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--green);
+}
+
+/* × ボタン：ホバーすると回転する */
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--green);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-out), background-color 0.2s;
+}
+
+.modal__close span,
+.modal__close span::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pink);
+}
+
+.modal__close span {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.modal__close span::before {
+  content: "";
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.modal__close:hover {
+  transform: rotate(90deg);
+  background: var(--green-hover);
+}
+
+.modal__close:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
 }
 
 /* =========================================
@@ -532,12 +755,28 @@ a:hover {
   .detail {
     grid-template-columns: 64px minmax(0, 1fr);
   }
+
+  .modal {
+    padding: 12px;
+  }
+
+  .modal__body {
+    padding: 28px 24px 32px;
+  }
+
+  .modal__title {
+    font-size: 22px;
+  }
 }
 
 /* 動きを減らす設定の人にはアニメーションを止める */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
 
 .media--placeholder video {
